@@ -1,9 +1,4 @@
-#Expenses program
-
-name = input("Student name: ")
-budget = float(input("Weekly budget: "))
-
-
+# Expense categories
 categories = [
     "Food & Drinks",
     "Transportation",
@@ -12,56 +7,61 @@ categories = [
     "Entertainment"
 ]
 
-print("\n" + "="*42)
-print("   WEEKLY EXPENSE -- CATEGORIES")
-print("="*42)
 
+name = input("Student name: ")
+budget = float(input("Weekly budget: "))
 
-examples = [
-    "Lunch, snacks, coffee",
-    "Bus, jeepney, ride-share",
-    "Load, data plan, WiFi top-up",
-    "Notebook, pen, bond paper",
-    "Games, movies, hangout"
-]
+print("==========================================")
+print("WEEKLY EXPENSE -- CATEGORIES")
+print("==========================================")
+
 
 for i in range(len(categories)):
-    print(f" {i+1}. {categories[i]:<20} [e.g. {examples[i]}]")
+    print(str(i + 1) + ". " + categories[i])
 
-print("="*42)
-
+print("==========================================")
 
 expenses = []
+total_spent = 0
 
 
 for i in range(4):
-    print(f"\n--- EXPENSE {i+1} ---")
-    cat_num = int(input("Category (0 to skip): "))
+    print("--- EXPENSE", i + 1, "---")
+    
+    
+    while True:
+        cat_input = input("Category (0 to skip): ")
+        
+        
+        is_number = True
+        for ch in cat_input:
+            if ch < '0' or ch > '9':
+                is_number = False
+                break
+        
+        if is_number and cat_input != "":
+            category = int(cat_input)
+            if 0 <= category <= 5:
+                break
+        
+        print("Invalid input. Please enter a number from 0 to 5.")
 
-    if cat_num == 0:
+    if category == 0:
         continue
 
-   
-    if 1 <= cat_num <= 5:
-        desc = input("Description: ")
-        amount = float(input("Amount: "))
+    description = input("Description: ")
+    amount = float(input("Amount: "))
 
-   
-        alert = ""
-        if amount > 0.25 * budget:
-            alert = "! High Expense Alert!"
-
-        expenses.append({
-            "category": categories[cat_num - 1],
-            "description": desc,
-            "amount": amount,
-            "alert": alert
-        })
+    if amount > (0.25 * budget):
+        alert = "! High Expense Alert!"
     else:
-        print("Invalid category. Skipping...")
+        alert = ""
+
+  
+    expenses.append((category, description, amount, alert))
+    total_spent += amount
 
 
-total_spent = sum(item["amount"] for item in expenses)
 remaining = budget - total_spent
 
 if remaining >= 0:
@@ -70,22 +70,22 @@ else:
     status = "Overspent! Reduce spending."
 
 
-print("\n" + "="*54)
-print("              WEEKLY EXPENSE REPORT")
-print("="*54)
-print(f"Student Name   : {name}")
-print(f"Weekly Budget  : P{budget:.2f}")
-print("-"*54)
+print("======================================================")
+print(name.upper(), "-- WEEKLY EXPENSE LOG")
+print("======================================================")
+print("Weekly Budget : P" + str(budget))
 
-if expenses:
-    for i, item in enumerate(expenses, 1):
-        print(f"{i}. [{item['category']}]")
-        print(f"   {item['description']} - P{item['amount']:.2f} {item['alert']}")
-else:
-    print("No expenses logged.")
 
-print("-"*54)
-print(f"Total Spent    : P{total_spent:.2f}")
-print(f"Remaining      : P{remaining:.2f}")
-print(f"Status         : {status}")
-print("="*54)
+count = 1
+for exp in expenses:
+    cat, desc, amt, alert = exp
+    print("[" + str(count) + "]", categories[cat - 1])
+    print(desc)
+    print("P" + str(amt), alert)
+    count += 1
+
+print("------------------------------------------------------")
+print("Total Spent : P" + str(total_spent))
+print("Remaining : P" + str(remaining))
+print("Status :", status)
+print("======================================================")
