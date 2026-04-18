@@ -8,3 +8,15 @@ exact to your weekly income. The program has 4 expenses that will ask about what
 
 
 
+\## HOW TO RUN
+
+-Use a python app to run the program
+
+-Enter your username
+
+-Enter your weekly expenses
+
+-Enter your category expenses
+
+
+
