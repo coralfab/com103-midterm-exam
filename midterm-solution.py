@@ -1,3 +1,4 @@
+#Expenses program
 
 name = input("Student name: ")
 budget = float(input("Weekly budget: "))
